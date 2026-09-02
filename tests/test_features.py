@@ -10,14 +10,14 @@ from unittest import mock
 import pytest
 
 
-def test_set_pixel(GPIO, spidev):
+def test_set_pixel(spidev):
     from unicornhatmini import UnicornHATMini
     unicornhatmini = UnicornHATMini()
 
     unicornhatmini.set_pixel(0, 0, 255, 255, 255)
 
 
-def test_set_all(GPIO, spidev):
+def test_set_all(spidev):
     from unicornhatmini import UnicornHATMini
     unicornhatmini = UnicornHATMini()
 
@@ -26,21 +26,21 @@ def test_set_all(GPIO, spidev):
     assert unicornhatmini.disp == [[255 >> 2, 255 >> 2, 255 >> 2]] * (17 * 7)
 
 
-def test_set_brightness(GPIO, spidev):
+def test_set_brightness(spidev):
     from unicornhatmini import UnicornHATMini
     unicornhatmini = UnicornHATMini()
 
     unicornhatmini.set_brightness(0.5)
 
 
-def test_show(GPIO, spidev):
+def test_show(spidev):
     from unicornhatmini import UnicornHATMini
     unicornhatmini = UnicornHATMini()
 
     unicornhatmini.show()
 
 
-def test_clear(GPIO, spidev):
+def test_clear(spidev):
     from unicornhatmini import UnicornHATMini
     unicornhatmini = UnicornHATMini()
 
@@ -49,7 +49,7 @@ def test_clear(GPIO, spidev):
     assert unicornhatmini.disp == [[0, 0, 0]] * (17 * 7)
 
 
-def test_set_rotation(GPIO, spidev):
+def test_set_rotation(spidev):
     from unicornhatmini import UnicornHATMini
     unicornhatmini = UnicornHATMini()
 
@@ -66,7 +66,7 @@ def test_set_rotation(GPIO, spidev):
         unicornhatmini.set_pixel(0, 0, 255, 255, 255)
 
 
-def test_set_rotation_invalid(GPIO, spidev):
+def test_set_rotation_invalid(spidev):
     from unicornhatmini import UnicornHATMini
     unicornhatmini = UnicornHATMini()
 
@@ -74,7 +74,7 @@ def test_set_rotation_invalid(GPIO, spidev):
         unicornhatmini.set_rotation(99)
 
 
-def test_set_image(GPIO, spidev):
+def test_set_image(spidev):
     from unicornhatmini import UnicornHATMini
     unicornhatmini = UnicornHATMini()
 
@@ -88,7 +88,7 @@ def test_set_image(GPIO, spidev):
     unicornhatmini.set_image(image, offset_x=0, offset_y=0)
 
 
-def test_set_image_wrap(GPIO, spidev):
+def test_set_image_wrap(spidev):
     from unicornhatmini import UnicornHATMini
     unicornhatmini = UnicornHATMini()
 

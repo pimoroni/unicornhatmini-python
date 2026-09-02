@@ -1,7 +1,7 @@
 from unittest import mock
 
 
-def test_setup(GPIO, spidev):
+def test_setup(spidev):
     from unicornhatmini import UnicornHATMini
     unicornhatmini = UnicornHATMini()
 
@@ -10,13 +10,18 @@ def test_setup(GPIO, spidev):
         mock.call(0, 1)
     ), any_order=True)
 
-    GPIO.setwarnings.assert_called_once_with(False)
-    GPIO.setmode.assert_called_once_with(GPIO.BCM)
-
     del unicornhatmini
 
 
-def test_shutdown(GPIO, spidev, atexit):
+def test_chip_select_left_to_spidev(spidev):
+    from unicornhatmini import UnicornHATMini
+    unicornhatmini = UnicornHATMini()
+
+    for device, _, _ in (unicornhatmini.left_matrix, unicornhatmini.right_matrix):
+        assert device.no_cs is False
+
+
+def test_shutdown(spidev, atexit):
     from unicornhatmini import UnicornHATMini
     unicornhatmini = UnicornHATMini()
 
