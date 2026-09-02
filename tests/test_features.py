@@ -5,8 +5,9 @@ but serve to guard against future regressions.
 
 """
 
+from unittest import mock
+
 import pytest
-import mock
 
 
 def test_set_pixel(GPIO, spidev):

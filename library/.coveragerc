@@ -1,4 +1,0 @@
-[run]
-source = unicornhatmini
-omit =
-    .tox/*

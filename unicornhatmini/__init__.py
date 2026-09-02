@@ -1,15 +1,15 @@
-#!/usr/bin/env python3
+"""Python library for the Unicorn HAT Mini 17x7 RGB LED matrix."""
 
-import time
 import atexit
-
-import spidev
-
-from colorsys import hsv_to_rgb
+from importlib.metadata import PackageNotFoundError, version
 
 import RPi.GPIO as GPIO
+import spidev
 
-__version__ = '0.0.2'
+try:
+    __version__ = version("unicornhatmini")
+except PackageNotFoundError:
+    __version__ = "0.0.0"
 
 
 # Holtek HT16D35
@@ -155,16 +155,3 @@ class UnicornHATMini():
             return _ROWS, _COLS
         else:
             return _COLS, _ROWS
-
-
-if __name__ == "__main__":
-    unicornhatmini = UnicornHATMini()
-
-    while True:
-        for y in range(_ROWS):
-            for x in range(_COLS):
-                hue = (time.time() / 4.0) + (x / float(_COLS * 2)) + (y / float(_ROWS))
-                r, g, b = [int(c * 255) for c in hsv_to_rgb(hue, 1.0, 1.0)]
-                unicornhatmini.set_pixel(x, y, r, g, b)
-        unicornhatmini.show()
-        time.sleep(1.0 / 60)

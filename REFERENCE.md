@@ -3,6 +3,7 @@
 - [Getting Started](#getting-started)
   - [Installing](#installing)
   - [Examples](#examples)
+    - [Button Splash](#button-splash)
     - [Buttons](#buttons)
     - [Colour Cycle](#colour-cycle)
     - [Columns](#columns)
@@ -12,6 +13,7 @@
     - [Image](#image)
     - [Rainbow](#rainbow)
     - [Simon](#simon)
+    - [Text](#text)
 - [Function Reference](#function-reference)
   - [Setting Pixels](#setting-pixels)
   - [Setting An Image](#setting-an-image)
@@ -33,18 +35,23 @@ Most people should grab the library from GitHub and run our simple installer:
 ```
 git clone https://github.com/pimoroni/unicornhatmini-python
 cd unicornhatmini-python
-sudo ./install.sh
+./install.sh --unstable
 ```
 
-This will ensure any dependencies are installed and copy examples into `~/Pimoroni/unicornhatmini/`
+This will enable SPI, install any dependencies into `~/.virtualenvs/pimoroni` and copy examples into `~/Pimoroni/unicornhatmini/`
 
 You can install just the Unicorn HAT Mini library by running:
 
 ```
-sudo pip3 install unicornhatmini
+pip3 install unicornhatmini
 ```
 
 ## Examples
+
+### Button Splash
+[button-splash.py](examples/button-splash.py)
+
+Splashes a rainbow across the display, originating at the pressed button.
 
 ### Buttons
 [buttons.py](examples/buttons.py)
@@ -106,6 +113,11 @@ Displays a concentric rainbow that moves around the Unicorn HAT Mini display.
 [simon.py](examples/simon.py)
 
 A simple game. Repeat the colour sequence at each step to proceed and see how long a sequence you can memorise. Colours will flash up adjacent to their corresponding buttons.
+
+### Text
+[text.py](examples/text.py)
+
+Scrolls a line of text across the display, using PIL and the bundled `5x7.ttf` font.
 
 ## Function Reference
 

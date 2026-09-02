@@ -1,6 +1,7 @@
 import sys
+from unittest import mock
+
 import pytest
-import mock
 
 
 @pytest.fixture(scope='function', autouse=True)
@@ -13,7 +14,7 @@ def cleanup():
     """
 
     yield None
-    del sys.modules["unicornhatmini"]
+    sys.modules.pop("unicornhatmini", None)
 
 
 @pytest.fixture(scope='function', autouse=False)
@@ -30,7 +31,6 @@ def spidev():
 def GPIO():
     """Mock RPi.GPIO module."""
     GPIO = mock.MagicMock()
-    # Fudge for Python < 37 (possibly earlier)
     sys.modules['RPi'] = mock.Mock()
     sys.modules['RPi'].GPIO = GPIO
     sys.modules['RPi.GPIO'] = GPIO
