@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-import time
 import sys
-
+import time
 from colorsys import hsv_to_rgb
 
 from PIL import Image, ImageDraw, ImageFont
+
 from unicornhatmini import UnicornHATMini
 
 # The text we want to display. You should probably keep this line and replace it below
@@ -21,13 +21,13 @@ if len(sys.argv) > 1:
     try:
         rotation = int(sys.argv[1])
     except ValueError:
-        print("Usage: {} <rotation>".format(sys.argv[0]))
+        print(f"Usage: {sys.argv[0]} <rotation>")
         sys.exit(1)
 
 unicornhatmini.set_rotation(rotation)
 display_width, display_height = unicornhatmini.get_shape()
 
-print("{}x{}".format(display_width, display_height))
+print(f"{display_width}x{display_height}")
 
 # Do not look at unicornhatmini with remaining eye
 unicornhatmini.set_brightness(0.1)

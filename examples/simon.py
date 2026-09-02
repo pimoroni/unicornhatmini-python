@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 
-import time
+import colorsys
 import math
 import random
-import colorsys
+import time
 
 from gpiozero import Button
+
 from unicornhatmini import UnicornHATMini
 
 unicornhatmini = UnicornHATMini()
@@ -32,7 +33,7 @@ B = 2
 Y = 3
 
 
-class Display():
+class Display:
     """Virtual Simon display class.
 
     This class wraps an output device (unicornhatmini) and makes it behave like a display
@@ -119,7 +120,7 @@ class Display():
         self._digit_right_color = right
 
 
-class Game():
+class Game:
     def __init__(self, display, starting_lives=3, starting_level=0, mode='attract'):
         self._starting_lives = starting_lives
         self._starting_level = starting_level
@@ -135,7 +136,7 @@ class Game():
 
     def update(self):
         self._display.clear()
-        getattr(self, "_{}".format(self._mode))(time.time())
+        getattr(self, f"_{self._mode}")(time.time())
         self._display.update()
 
     def _set_mode(self, mode):

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 
-import time
 import math
+import time
+from colorsys import hsv_to_rgb
+
 from gpiozero import Button
 
 from unicornhatmini import UnicornHATMini
-from colorsys import hsv_to_rgb
-
 
 print("""Unicorn HAT Mini: buttons.py
 

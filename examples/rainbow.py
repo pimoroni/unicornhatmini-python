@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 
-import time
 import math
+import time
 from colorsys import hsv_to_rgb
+
 from unicornhatmini import UnicornHATMini
 
 print("""Unicorn HAT Mini: rainbow.py
@@ -23,8 +24,8 @@ step = 0
 while True:
     step += 1
 
-    for x in range(0, width):
-        for y in range(0, height):
+    for x in range(width):
+        for y in range(height):
             dx = (math.sin(step / width + 20) * width) + height
             dy = (math.cos(step / height) * height) + height
             sc = (math.cos(step / height) * height) + width

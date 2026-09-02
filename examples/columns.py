@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-import time
 import random
+import time
 
 from gpiozero import Button
+
 from unicornhatmini import UnicornHATMini
 
 unicornhatmini = UnicornHATMini()
@@ -134,12 +135,11 @@ class Column:
 
     def move(self, field, x=0, y=0):
         field_h = len(field)
-        field_w = len(field[0])
 
         if x > 0:
             new_x = int(self.x + x) % 7
-            collissions = [col[new_x] for col in field[int(self.y):int(self.y) + 3]]
-            for block in collissions:
+            collisions = [col[new_x] for col in field[int(self.y):int(self.y) + 3]]
+            for block in collisions:
                 if block != (0, 0, 0):
                     return True
 

@@ -2,8 +2,8 @@
 
 import time
 from colorsys import hsv_to_rgb
-from unicornhatmini import UnicornHATMini
 
+from unicornhatmini import UnicornHATMini
 
 print("""Unicorn HAT Mini: fps.py
 
@@ -42,4 +42,4 @@ while True:
         t_report = time.time()
         t = time.time() - t_start
         fps = frames / t
-        print("FPS: {:05.3f} ({} frames in {:.1f} seconds)".format(fps, frames, t))
+        print(f"FPS: {fps:05.3f} ({frames} frames in {t:.1f} seconds)")

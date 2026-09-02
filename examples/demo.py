@@ -3,6 +3,7 @@
 import colorsys
 import math
 import time
+
 from unicornhatmini import UnicornHATMini
 
 print("""Unicorn HAT Mini: demo.py
@@ -19,10 +20,7 @@ unicornhatmini.set_rotation(0)
 u_width, u_height = unicornhatmini.get_shape()
 
 # Generate a lookup table for 8-bit hue to RGB conversion
-hue_to_rgb = []
-
-for i in range(0, 360):
-    hue_to_rgb.append(colorsys.hsv_to_rgb(i / 359.0, 1, 1))
+hue_to_rgb = [colorsys.hsv_to_rgb(i / 359.0, 1, 1) for i in range(360)]
 
 
 # Twisty swirly goodness
@@ -72,7 +70,7 @@ def blues_and_twos(x, y, step):
     r = math.sin((x * scale) / 1.0) + math.cos((y * scale) / 1.0)
     b = math.sin(x * scale / 2.0) + math.cos(y * scale / 2.0)
     g = r - .8
-    g = 0 if g < 0 else g
+    g = max(g, 0)
     b -= r
     b /= 1.4
     return (r * 255, (b + g) * 255, g * 255)
@@ -98,19 +96,13 @@ def tunnel(x, y, step):
     yo = math.cos(step / 18.0) * 2
     x += xo
     y += yo
-    if y == 0:
-        if x < 0:
-            angle = -(math.pi / 2)
-        else:
-            angle = (math.pi / 2)
-    else:
-        angle = math.atan(x / y)
+    angle = math.atan(x / y) if y != 0 else math.copysign(math.pi / 2, x)
     if y > 0:
         angle += math.pi
     angle /= 2 * math.pi  # convert angle to 0...1 range
     hyp = math.sqrt(math.pow(x, 2) + math.pow(y, 2))
     shade = hyp / 2.1
-    shade = 1 if shade > 1 else shade
+    shade = min(shade, 1)
     angle += speed
     depth = speed + (hyp / 10)
     col1 = hue_to_rgb[int(step) % 359]
